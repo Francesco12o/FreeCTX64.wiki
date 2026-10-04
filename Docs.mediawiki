@@ -1,0 +1,301 @@
+= Documentation =
+
+This page is the main documentation index for FreeCTX64.
+
+The documentation describes the FreeCTX64 architecture, development environment, SDK, runtime, build system, boot process, and supported deployment environments.
+
+== Introduction ==
+
+FreeCTX64 is a Linux-based development operating system designed to boot directly into an application.
+
+The fundamental execution model is:
+
+<syntaxhighlight lang="text">
+Linux Kernel
+     |
+     v
+   /init
+     |
+     v
+Application
+</syntaxhighlight>
+
+The application executed as <code>/init</code> becomes PID 1.
+
+== Getting Started ==
+
+New users should begin with the following pages:
+
+* [[Installation]] — Install and prepare a FreeCTX64 development environment.
+* [[Getting Started]] — Build and run a first FreeCTX64 application.
+* [[Building Applications]] — Compile applications for FreeCTX64.
+* [[Testing]] — Test FreeCTX64 using QEMU or hardware.
+
+== Architecture ==
+
+The architecture documentation explains how the operating system is constructed and executed.
+
+* [[Architecture Overview]] — General FreeCTX64 architecture.
+* [[Boot Process]] — Linux kernel and userspace startup.
+* [[The /init Process]] — The role of <code>/init</code> and PID 1.
+* [[Initramfs]] — FreeCTX64's root filesystem and initramfs structure.
+* [[Runtime Architecture]] — Runtime components and their relationships.
+* [[Filesystem Layout]] — FreeCTX64 filesystem organization.
+
+== SDK Documentation ==
+
+The FreeCTX64 SDK provides C interfaces for application development.
+
+=== Core APIs ===
+
+* [[SDK Overview]]
+* [[Console API]]
+* [[Math API]]
+* [[Tasks API]]
+* [[Timers API]]
+* [[Execution API]]
+* [[System API]]
+* [[Web Server API]]
+
+The SDK headers are located in the project's <code>SDK/</code> directory.
+
+== Runtime Documentation ==
+
+FreeCTX64 includes several runtime utilities.
+
+* [[ctx]] — Main FreeCTX64 command.
+* [[ctxcat]] — File output utility.
+* [[ctxdel]] — File deletion utility.
+* [[ctxinfo]] — Runtime information utility.
+* [[ctxls]] — Directory listing utility.
+* [[ctxrun]] — Application execution utility.
+* [[ctxsh]] — Interactive shell.
+* [[ctxver]] — Version information utility.
+* [[ctxweb]] — HTTP server.
+* [[ctxwrite]] — File writing utility.
+
+These programs are located in the FreeCTX64 initramfs under <code>/SDK</code>.
+
+== Building ==
+
+The build documentation covers creation of FreeCTX64 applications and system images.
+
+* [[Building Applications]]
+* [[Build Tools]]
+* [[GCC]]
+* [[Clang]]
+* [[Initramfs Packaging]]
+* [[Kernel]]
+* [[Cross Compilation]]
+
+A typical build sequence is:
+
+<syntaxhighlight lang="text">
+Application Source
+       |
+       v
+Compiler
+       |
+       v
+initramfs/init
+       |
+       v
+initramfs-pack
+       |
+       v
+boot/initramfs.img
+</syntaxhighlight>
+
+== Booting ==
+
+FreeCTX64 supports development and testing through virtual machines and compatible ARM64 hardware.
+
+* [[Boot Process]]
+* [[QEMU]]
+* [[ARM64]]
+* [[Raspberry Pi]]
+* [[SD Card Deployment]]
+* [[Hardware Boot]]
+
+For QEMU testing, the project provides the <code>ctx-boot</code> utility.
+
+== Networking ==
+
+FreeCTX64 includes support for lightweight network applications.
+
+* [[Networking]]
+* [[Web Server]]
+* [[Web Server API]]
+* [[ctxweb]]
+* [[Creating a Web Application]]
+* [[HTTP Applications]]
+
+The web server interface allows applications to provide HTML content and configure an HTTP listening port.
+
+== ARM64 Development ==
+
+ARM64 is a major target platform for FreeCTX64.
+
+Documentation for ARM development includes:
+
+* [[ARM64]]
+* [[Raspberry Pi]]
+* [[QEMU AArch64]]
+* [[Cross Compilation]]
+* [[Embedded Development]]
+* [[Hardware Deployment]]
+
+== Embedded Development ==
+
+FreeCTX64 can be used for application-focused embedded Linux systems.
+
+Relevant documentation:
+
+* [[Embedded Development]]
+* [[Minimal Systems]]
+* [[Application Appliances]]
+* [[ARM Hardware]]
+* [[Raspberry Pi]]
+
+FreeCTX64 is Linux-based and should not be considered a bare-metal microcontroller firmware platform.
+
+== Development Tools ==
+
+The project includes tools for building, packaging, and booting FreeCTX64.
+
+The primary tools are:
+
+<syntaxhighlight lang="text">
+TOOLS/
+├── ctx-boot
+├── ctx-build-clang
+├── ctx-build-gcc
+└── initramfs-pack
+</syntaxhighlight>
+
+Documentation:
+
+* [[ctx-boot]]
+* [[ctx-build-gcc]]
+* [[ctx-build-clang]]
+* [[initramfs-pack]]
+
+== Development Workflow ==
+
+The recommended development workflow is:
+
+<syntaxhighlight lang="text">
+Write C application
+       |
+       v
+Compile application
+       |
+       v
+Place application at /init
+       |
+       v
+Build initramfs
+       |
+       v
+Generate initramfs.img
+       |
+       v
+Boot system
+       |
+       v
+Test application
+</syntaxhighlight>
+
+== Configuration ==
+
+FreeCTX64 configuration is primarily performed through the source tree and initramfs contents.
+
+Relevant areas include:
+
+* [[System Configuration]]
+* [[Hostname]]
+* [[Runtime Configuration]]
+* [[Filesystem Layout]]
+* [[Network Configuration]]
+
+== Troubleshooting ==
+
+Common problems and solutions are documented in:
+
+* [[Troubleshooting]]
+* [[Boot Troubleshooting]]
+* [[Build Troubleshooting]]
+* [[QEMU Troubleshooting]]
+* [[Runtime Errors]]
+
+== Reference ==
+
+Technical reference material:
+
+* [[FreeCTX64 File Structure]]
+* [[SDK Reference]]
+* [[Runtime Reference]]
+* [[System Calls]]
+* [[Environment Variables]]
+* [[Build Options]]
+* [[Boot Parameters]]
+
+== Project Information ==
+
+General project information is available at:
+
+* [[About]]
+* [[Installation]]
+* [[Roadmap]]
+* [[Changelog]]
+* [[License]]
+
+== Documentation Status ==
+
+FreeCTX64 is under active development.
+
+Some documentation pages may describe interfaces or components that are still evolving. Implementation details should therefore be verified against the current source tree when developing applications against FreeCTX64.
+
+== Quick Navigation ==
+
+{| class="wikitable"
+! Area
+! Description
+|-
+| [[Installation]]
+| Install and prepare FreeCTX64
+|-
+| [[Getting Started]]
+| Build and run a first application
+|-
+| [[Architecture Overview]]
+| Understand the system architecture
+|-
+| [[The /init Process]]
+| Understand PID 1 and application startup
+|-
+| [[Initramfs]]
+| Understand the root filesystem
+|-
+| [[SDK Overview]]
+| Learn about the C SDK
+|-
+| [[Web Server API]]
+| Create HTTP applications
+|-
+| [[QEMU]]
+| Test FreeCTX64 virtually
+|-
+| [[Raspberry Pi]]
+| Deploy to ARM hardware
+|-
+| [[Troubleshooting]]
+| Diagnose common problems
+|}
+
+== See Also ==
+
+* [[Home]]
+* [[About]]
+* [[Installation]]
+* [[Getting Started]]
