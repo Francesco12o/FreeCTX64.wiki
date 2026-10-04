@@ -1,0 +1,282 @@
+= About FreeCTX64 =
+
+'''FreeCTX64''' is a lightweight Linux-based operating system designed primarily for software development, system programming, ARM64 development, and application-focused embedded systems.
+
+The name '''FreeCTX64''' stands for '''Free Coding To System 64'''.
+
+== Purpose ==
+
+FreeCTX64 is designed around the concept of booting a Linux kernel directly into a developer-defined application.
+
+Instead of providing a conventional desktop-oriented userspace, FreeCTX64 provides a small runtime environment containing the components required to build, execute, test, and deploy applications.
+
+The fundamental boot model is:
+
+<syntaxhighlight lang="text">
+Linux Kernel
+     |
+     v
+   /init
+     |
+     v
+FreeCTX64 Application
+</syntaxhighlight>
+
+The <code>/init</code> executable becomes process ID 1 and serves as the primary userspace process.
+
+== Name ==
+
+The name is composed of the following elements:
+
+{| class="wikitable"
+! Component
+! Meaning
+|-
+| Free
+| Free and open development
+|-
+| C
+| Coding
+|-
+| T
+| To
+|-
+| X
+| System
+|-
+| 64
+| 64-bit platform
+|}
+
+The complete expansion is:
+
+<blockquote>
+'''Free Coding To System 64'''
+</blockquote>
+
+== Architecture ==
+
+FreeCTX64 is based on the Linux kernel and an initramfs-based userspace.
+
+The operating system consists primarily of:
+
+* A Linux kernel
+* An initramfs
+* The FreeCTX64 runtime
+* Development tools
+* A C SDK
+* Application software
+
+The initramfs acts as the root filesystem during early userspace execution.
+
+== /init ==
+
+The <code>/init</code> executable is a fundamental component of FreeCTX64.
+
+When Linux starts the FreeCTX64 userspace, it executes:
+
+<syntaxhighlight lang="text">
+/init
+</syntaxhighlight>
+
+The application then operates as PID 1.
+
+FreeCTX64 therefore does not require a conventional init system for its primary application environment.
+
+The application itself is the first userspace process.
+
+== Development Model ==
+
+FreeCTX64 is intended to provide a direct development environment.
+
+A typical application workflow is:
+
+<syntaxhighlight lang="text">
+C source code
+     |
+     v
+Compiler
+     |
+     v
+/ init
+     |
+     v
+Initramfs
+     |
+     v
+Linux kernel
+     |
+     v
+Target hardware
+</syntaxhighlight>
+
+Applications can therefore be developed as complete FreeCTX64 systems rather than as programs running inside a large conventional distribution.
+
+== SDK ==
+
+FreeCTX64 provides a C-oriented SDK.
+
+The SDK contains interfaces for functionality including:
+
+* Console operations
+* Mathematical operations
+* Tasks
+* Timers
+* Process execution
+* System functionality
+* Web server functionality
+
+The SDK is intended to simplify development of applications that run directly inside the FreeCTX64 environment.
+
+== Runtime Utilities ==
+
+The FreeCTX64 runtime includes several lightweight utilities.
+
+These include:
+
+<syntaxhighlight lang="text">
+ctx
+ctxcat
+ctxdel
+ctxinfo
+ctxls
+ctxrun
+ctxsh
+ctxver
+ctxweb
+ctxwrite
+</syntaxhighlight>
+
+<code>ctxsh</code> provides an optional interactive shell environment.
+
+It is not required for the primary FreeCTX64 boot process and is not the system's PID 1 process.
+
+== Networking ==
+
+FreeCTX64 includes a lightweight web server runtime and a C web server SDK.
+
+Applications can provide HTML content and configure the server port through the FreeCTX64 web server interface.
+
+The design avoids requiring a large external web framework for basic HTTP applications.
+
+== ARM64 ==
+
+FreeCTX64 currently focuses heavily on 64-bit ARM development.
+
+The system can be used with:
+
+* ARM64 development systems
+* Raspberry Pi hardware
+* AArch64 virtual machines
+* QEMU AArch64 emulation
+* Embedded Linux development environments
+
+The ARM64 focus makes FreeCTX64 suitable for experimenting with small Linux systems on ARM hardware.
+
+== Embedded Development ==
+
+FreeCTX64 is not a traditional microcontroller operating system.
+
+It uses Linux as its kernel and therefore operates at a substantially different level from bare-metal microcontroller firmware.
+
+However, its application-focused architecture is intended to provide a similar development philosophy:
+
+<syntaxhighlight lang="text">
+Hardware
+   |
+Linux
+   |
+FreeCTX64
+   |
+Application
+</syntaxhighlight>
+
+This makes it useful for small dedicated Linux appliances, development boards, network services, and other systems where a complete general-purpose userspace is unnecessary.
+
+== Design Principles ==
+
+FreeCTX64 follows several primary design principles.
+
+=== Application First ===
+
+The application is the central component of the system.
+
+=== Minimal Userspace ===
+
+Only the userspace components required by the system and application should be included.
+
+=== Linux Based ===
+
+FreeCTX64 uses Linux rather than implementing its own kernel.
+
+=== C Oriented ===
+
+The system and SDK are primarily designed around C development.
+
+=== ARM Focus ===
+
+64-bit ARM is a major target platform.
+
+=== Direct Boot ===
+
+The system is designed to launch the application directly after Linux initializes userspace.
+
+== Project Structure ==
+
+A typical FreeCTX64 source tree contains:
+
+<syntaxhighlight lang="text">
+FreeCTX64/
+├── LICENCE
+├── README.md
+├── SDK/
+├── TOOLS/
+├── boot/
+└── initramfs/
+</syntaxhighlight>
+
+The major components are:
+
+; <code>SDK/</code>
+: Public development headers.
+
+; <code>TOOLS/</code>
+: Build, packaging, and boot utilities.
+
+; <code>boot/</code>
+: Linux kernel and generated boot images.
+
+; <code>initramfs/</code>
+: Root filesystem used during FreeCTX64 execution.
+
+== Status ==
+
+FreeCTX64 is a development-stage operating system.
+
+Its interfaces, runtime components, tools, and system architecture may change as development continues.
+
+The project is intended for experimentation, development, embedded Linux work, ARM64 systems, and operating-system research.
+
+== License ==
+
+FreeCTX64 is distributed under the GNU General Public License, version 3.
+
+See the [[License]] page or the <code>LICENCE</code> file included with the project for the complete license text.
+
+== Project Repository ==
+
+The FreeCTX64 source repository is hosted on GitHub:
+
+[https://github.com/Francesco12o/FreeCTX64 FreeCTX64 on GitHub]
+
+== See Also ==
+
+* [[Installation]]
+* [[Getting Started]]
+* [[Architecture Overview]]
+* [[The /init Process]]
+* [[Initramfs]]
+* [[SDK]]
+* [[QEMU]]
+* [[Raspberry Pi]]
+* [[Development]]
