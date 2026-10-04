@@ -1,0 +1,253 @@
+= Installation =
+
+This page describes how to install and prepare FreeCTX64 for development and testing.
+
+== Requirements ==
+
+FreeCTX64 currently targets 64-bit ARM systems.
+
+The following software is required to build and test FreeCTX64:
+
+* A Linux environment
+* AArch64-compatible development tools
+* GCC or Clang
+* GNU cpio
+* QEMU AArch64 system emulation for virtual testing
+
+For physical deployment, an ARM64 device capable of booting a Linux kernel and initramfs is required.
+
+== Obtaining FreeCTX64 ==
+
+Clone the repository:
+
+```bash
+git clone https://github.com/Francesco12o/FreeCTX64.git
+cd FreeCTX64
+```
+
+Alternatively, download the repository source and extract it into a working directory.
+
+The source tree should contain:
+
+<syntaxhighlight lang="text">
+FreeCTX64/
+├── LICENCE
+├── README.md
+├── SDK/
+├── TOOLS/
+├── boot/
+└── initramfs/
+</syntaxhighlight>
+
+== Verifying the Installation ==
+
+Check that the required directories exist:
+
+<syntaxhighlight lang="bash">
+ls
+ls SDK
+ls TOOLS
+ls boot
+ls initramfs
+</syntaxhighlight>
+
+The main build and runtime tools are located in the <code>TOOLS</code> directory.
+
+== Building an Application ==
+
+FreeCTX64 applications are normal C programs compiled for the target architecture.
+
+For example:
+
+<syntaxhighlight lang="c">
+#include <stdio.h>
+
+int main(void)
+{
+    printf("Hello from FreeCTX64\n");
+    return 0;
+}
+</syntaxhighlight>
+
+Compile the application:
+
+<syntaxhighlight lang="bash">
+gcc -std=c11 -O2 -Wall -Wextra -Wpedantic \
+    main.c \
+    -o initramfs/init
+</syntaxhighlight>
+
+The resulting executable must be located at:
+
+<syntaxhighlight lang="text">
+initramfs/init
+</syntaxhighlight>
+
+The <code>/init</code> executable is the userspace entry point of FreeCTX64 and becomes PID 1 when the system boots.
+
+== Creating the Initramfs ==
+
+After building the application, create the initramfs image using:
+
+<syntaxhighlight lang="bash">
+./TOOLS/initramfs-pack
+</syntaxhighlight>
+
+The resulting image is:
+
+<syntaxhighlight lang="text">
+boot/initramfs.img
+</syntaxhighlight>
+
+The packer uses the contents of the <code>initramfs</code> directory as the root filesystem.
+
+== Testing with QEMU ==
+
+FreeCTX64 can be tested without physical hardware using QEMU.
+
+Ensure that an AArch64 Linux kernel is present at:
+
+<syntaxhighlight lang="text">
+boot/vmlinuz
+</syntaxhighlight>
+
+Then run:
+
+<syntaxhighlight lang="bash">
+./TOOLS/ctx-boot
+</syntaxhighlight>
+
+The boot process is:
+
+<syntaxhighlight lang="text">
+Linux kernel
+     |
+     v
+initramfs
+     |
+     v
+/ init
+     |
+     v
+FreeCTX64 application
+</syntaxhighlight>
+
+The application launched as <code>/init</code> runs as PID 1.
+
+== Installing on Physical Hardware ==
+
+Physical deployment requires an ARM64 system capable of loading the FreeCTX64 kernel and initramfs.
+
+The exact deployment procedure depends on the target hardware and its bootloader.
+
+For Raspberry Pi systems, the kernel, initramfs, and boot configuration must be placed on the appropriate boot media according to the specific Raspberry Pi model and firmware configuration.
+
+Do not overwrite an existing boot device until the required boot files and recovery procedure have been verified.
+
+== Initramfs Layout ==
+
+A FreeCTX64 initramfs generally contains:
+
+<syntaxhighlight lang="text">
+initramfs/
+├── init
+├── LIB/
+├── SDK/
+├── SYS/
+└── WS/
+</syntaxhighlight>
+
+The <code>init</code> executable is the primary userspace program.
+
+The <code>SDK</code> directory contains FreeCTX64 runtime utilities.
+
+The <code>LIB</code> directory contains required runtime libraries.
+
+The <code>SYS</code> directory contains system configuration and system filesystem locations.
+
+The <code>WS</code> directory is intended for workspace data.
+
+== Troubleshooting ==
+
+=== <code>initramfs-pack</code> reports that <code>/init</code> is missing ===
+
+The application has not been compiled to the required location.
+
+Build the application as:
+
+<syntaxhighlight lang="bash">
+gcc -std=c11 -O2 -Wall -Wextra -Wpedantic \
+    main.c \
+    -o initramfs/init
+</syntaxhighlight>
+
+Then run the packer again.
+
+=== QEMU reports that the initramfs is missing ===
+
+Create the image first:
+
+<syntaxhighlight lang="bash">
+./TOOLS/initramfs-pack
+</syntaxhighlight>
+
+Verify:
+
+<syntaxhighlight lang="bash">
+ls -lh boot/initramfs.img
+</syntaxhighlight>
+
+=== QEMU cannot find the kernel ===
+
+Verify that:
+
+<syntaxhighlight lang="bash">
+ls -lh boot/vmlinuz
+</syntaxhighlight>
+
+returns the FreeCTX64 Linux kernel.
+
+=== Permission denied when running a tool ===
+
+Ensure that the executable bit is present:
+
+<syntaxhighlight lang="bash">
+chmod +x TOOLS/ctx-boot
+chmod +x TOOLS/ctx-build-gcc
+chmod +x TOOLS/initramfs-pack
+</syntaxhighlight>
+
+== Development Environment ==
+
+FreeCTX64 is designed primarily as a development operating system rather than a conventional general-purpose Linux distribution.
+
+The recommended development cycle is:
+
+<syntaxhighlight lang="text">
+Write application
+       |
+       v
+Compile
+       |
+       v
+Create /init
+       |
+       v
+Pack initramfs
+       |
+       v
+Boot with QEMU or hardware
+       |
+       v
+Test application
+</syntaxhighlight>
+
+== See Also ==
+
+* [[Architecture Overview]]
+* [[Getting Started]]
+* [[Initramfs]]
+* [[The /init Process]]
+* [[SDK]]
+* [[QEMU]]
+* [[Raspberry Pi]]
